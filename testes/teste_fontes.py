@@ -513,7 +513,7 @@ class Demonstracao(unittest.TestCase):
     def test_exemplos_completos_e_sem_dados_reais(self):
         # Em outro processo, para não trocar as leituras dos demais testes.
         codigo = """
-from faxina import demonstracao as d, espaco, fontes, limpeza, atualizacoes, navegadores, processos, sistema, verificacao
+from faxina import demonstracao as d, espaco, fontes, limpeza, atualizacoes, navegadores, nix, processos, sistema, verificacao
 d.ativar()
 assert set(limpeza.medir()) == {c.id for c in limpeza.CATEGORIAS}
 r = espaco.retratar()
@@ -523,6 +523,7 @@ assert verificacao.de_atualizacoes(b).estado == verificacao.ATENCAO
 assert len(fontes.listar_tudo()[0]) == len(d.APPS) and len(processos.Leitor().ler()) == 8
 assert sistema.Medidor().medir()['cpu'] == .18
 assert all(navegadores.contar(n) for n in navegadores.listar())
+assert nix.disponivel() and not nix.base() and nix.retratar().podem_sair and len(nix.versoes()) == 5
 assert all(s.explicado for s in d._servicos()) and d._repositorios() and d._inicio()
 """
         r = subprocess.run([sys.executable, "-B", "-c", codigo], cwd=os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
@@ -2767,6 +2768,14 @@ class RaizesDoNix(unittest.TestCase):
                             ("/home/ana/.local/state/nix/profiles/home-manager-4-link", nix.CONTA), ("/nix/var/nix/profiles/per-user/ana/profile-1-link", nix.CONTA),
                             ("/nix/var/nix/gcroots/algo", nix.OUTRO)):
             self.assertEqual(nix.tipo_do(dono), certo, dono)
+
+    def test_nomes_que_a_pessoa_reconhece(self):
+        for dono, certo in (("/nix/var/nix/profiles/system-3-link", "Sistema, versão 3"), ("/home/ana/.local/state/nix/profiles/home-manager-4-link", "Home Manager, versão 4"),
+                            ("/home/ana/site/result", "Projeto site"), ("/home/ana/robo/.direnv/flake-profile-1-link", "Projeto robo"), ("/run/booted-system", "Sistema em uso"),
+                            ("/nix/var/nix/gcroots/algo", "algo")):
+            self.assertEqual(nix.Raiz(dono, nix.tipo_do(dono)).nome, certo, dono)
+        self.assertEqual(nix.Raiz("", nix.ABERTO).nome, "Programas abertos agora")
+        self.assertEqual(nix.nome_de(self.p), "coisa")
 
     def test_versoes_protegidas(self):
         sistemas = {}
