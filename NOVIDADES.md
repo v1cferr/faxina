@@ -2,6 +2,15 @@
 
 O que mudou em cada versão, contado para quem usa.
 
+## 0.21.0
+
+O Faxina chegou ao **NixOS**! ❄️ Quem trouxe foi o [@v1cferr](https://github.com/v1cferr).
+
+- **Experimente sem instalar**, com `nix run github:bezkyn/Faxina`. Para instalar pela configuração, veja o [guia do NixOS](docs/nixos.md).
+- **Cada tela respeita o NixOS.** O que vem da configuração aparece explicado, em vez de virar um botão que não funciona.
+- **Tela Nix, em Avançado.** Mostra quanto o Nix guarda sem ninguém usar, o que segura o resto do espaço e as versões anteriores do sistema. Também aparece para quem usa o Nix em outra distribuição.
+- **Limpar com calma.** Você vê a lista antes, dá para cancelar no meio, e o próprio Nix confere cada pacote de novo. As versões anteriores ficam.
+
 ## 0.20.0
 
 Duas novidades grandes: dá para **instalar** programas pelo Faxina, e ele chegou ao **Arch**! 🎉

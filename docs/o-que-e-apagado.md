@@ -34,6 +34,16 @@ Entregar a limpeza do computador para um programa pede confiança. Esta página 
 - Os navegadores de teste do Playwright.
 - Qualquer pasta que você colocar em **Preferências > Pastas protegidas**.
 
+## Nix
+
+Só para quem tem o Nix. Sai de `/nix/store` o que nenhum programa, projeto ou versão guardada usa, depois de você ver a lista.
+
+- **Só o que estava na lista.** Se algo ficar sem uso depois da revisão, espera a próxima.
+- **Quem apaga é o próprio Nix**, que confere cada pacote de novo e se recusa a tirar o que tem uso.
+- **Nunca apaga** versões do sistema ou do Home Manager, nem os atalhos `result` dos seus projetos.
+
+Não tem lixeira nem desfazer, mas o Nix baixa ou monta de novo o que fizer falta. Os detalhes estão em [Faxina no NixOS](nixos.md).
+
 ## Espaço
 
 Só sai arquivo da sua pasta pessoal, um por um, sempre com confirmação e sempre para a lixeira. Dá para desfazer na hora.
