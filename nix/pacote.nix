@@ -21,7 +21,9 @@ in
 stdenvNoCC.mkDerivation {
   pname = "faxina";
   # O número mora em um lugar só, o mesmo que o ferramentas/carimbar.sh altera.
-  version = lib.head (builtins.match ".*VERSAO = \"([0-9.]+)\".*" (builtins.readFile ../faxina/__init__.py));
+  version = lib.head (
+    builtins.match ".*VERSAO = \"([0-9.]+)\".*" (builtins.readFile ../faxina/__init__.py)
+  );
 
   src = lib.fileset.toSource {
     root = ../.;
