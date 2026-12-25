@@ -103,6 +103,8 @@ Ao começar a apagar, o Nix também tira os atalhos quebrados que ele mesmo crio
 
 **O número quase não caiu.** O espaço costuma estar nas versões antigas e nos projetos. Veja **O que mais segura espaço**.
 
+**O ícone não aparece na barra, e o Faxina não está no menu.** Com `nix run`, ele abre sem ser instalado, e o sistema não acha o ícone nem o atalho. Instalado, os dois aparecem.
+
 **Um AppImage não abre.** Ligue na configuração e refaça o sistema:
 
 ```nix
