@@ -71,6 +71,19 @@ Um programa aberto por outra conta, ou pelo sistema, pode aparecer como sem uso:
 
 Olhar não muda nada. O Faxina não usa o `nix-store --gc --print-dead`, porque ele apaga restos de downloads e atalhos quebrados enquanto responde.
 
+### O que conta como sem uso
+
+Um pacote **fica** se algo desta lista precisa dele, direta ou indiretamente:
+
+- qualquer versão guardada do sistema, do Home Manager ou da sua conta, **até as antigas**;
+- um projeto com o atalho `result`, do `nix build`, ou com a pasta `.direnv`;
+- um programa aberto agora, ou o sistema com que o computador ligou;
+- qualquer outro atalho que você ou um programa registrou no Nix.
+
+Todo o resto conta como sem uso. Costuma ser o que veio de versões que já foram apagadas, o que só serviu para montar outro pacote e o que você abriu com `nix run` ou `nix shell`. É o mesmo critério do `nix-collect-garbage` sem opções.
+
+O ambiente de um `nix develop` aberto sem o direnv também entra aí, porque o Nix não registra que você vai voltar a ele. Se sair, é baixado de novo na próxima vez.
+
 ### Como a limpeza funciona
 
 1. Você vê a lista. Cada grupo mostra os 200 maiores itens, e **Copiar a lista** traz todos.
