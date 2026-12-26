@@ -73,6 +73,8 @@ Olhar não muda nada. O Faxina não usa o `nix-store --gc --print-dead`, porque 
 
 ### O que conta como sem uso
 
+O botão **i** da tela traz o resumo. Aqui está o critério inteiro.
+
 Um pacote **fica** se algo desta lista precisa dele, direta ou indiretamente:
 
 - qualquer versão guardada do sistema, do Home Manager ou da sua conta, **até as antigas**;
@@ -86,7 +88,7 @@ O ambiente de um `nix develop` aberto sem o direnv também entra aí, porque o N
 
 ### Como a limpeza funciona
 
-1. Você vê a lista. Cada grupo mostra os 200 maiores itens, e **Copiar a lista** traz todos.
+1. Você vê a lista, com o motivo de cada pacote ter sobrado. Cada grupo mostra os 200 maiores itens, e **Copiar a lista** traz o endereço de todos.
 2. Ao confirmar, o Faxina olha tudo de novo e pergunta ao Nix o que está aberto em qualquer conta.
 3. Só sai o que estava na lista **e** continua sem uso. O que apareceu depois fica, com tudo de que precisa.
 4. Quem apaga é o próprio Nix, com `nix-store --delete`, que confere cada pacote mais uma vez e se recusa a tirar o que tem uso.

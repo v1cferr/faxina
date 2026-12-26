@@ -49,16 +49,20 @@ def icone_app(widget, icone, lado):
 MOSTRAR = 200  # itens por grupo na revisão
 
 
-def janela_de_revisao(janela, resumo, grupos, aviso, rotulo, fazer, abrir=True):
+def janela_de_revisao(janela, resumo, grupos, aviso, rotulo, fazer, abrir=True, info=None):
     """Mostra o que vai ser apagado antes de apagar.
 
-    Cada grupo é (ícone, nome, descrição, valor, [(título, detalhe, valor)]).
+    Cada grupo é (ícone, nome, descrição, valor, [(título, detalhe, valor)]). `info` é um botão que explica o resumo.
     """
     dialogo = Adw.Dialog(title="O que vai ser apagado", content_width=560, content_height=620)
     tela = Adw.ToolbarView()
     tela.add_top_bar(Adw.HeaderBar())
     tudo = coluna(16)
-    tudo.append(texto(resumo, "apoio", wrap=True))
+    topo = Gtk.Box(spacing=12)
+    topo.append(texto(resumo, "apoio", wrap=True, hexpand=True, xalign=0 if info else 0.5))
+    if info:
+        topo.append(info)
+    tudo.append(topo)
     corpo = lista()
     for n, (icone, nome, descricao, valor, itens) in enumerate(grupos):
         grupo = Adw.ExpanderRow(title=esc(nome), subtitle=esc(descricao), expanded=abrir and n == 0)
